@@ -1,0 +1,68 @@
+{
+  "info": {
+    "_postman_id": "4c3a6b95-5c8d-4f64-b9e8-c2e89f0d3f54",
+    "name": "Opportunity PDF OCR API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Process PDF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"opportunityId\": \"006XXXXXXXXXXXX\",\n  \"fileName\": \"sample.pdf\",\n  \"fileBase64\": \"{{fileBase64}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/process-pdf",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "process-pdf"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://your-service.up.railway.app"
+    },
+    {
+      "key": "apiKey",
+      "value": "replace-with-api-key"
+    },
+    {
+      "key": "fileBase64",
+      "value": "replace-with-base64-pdf"
+    }
+  ]
+}
